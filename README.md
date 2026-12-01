@@ -5054,6 +5054,19 @@ $ just
   bash: '/bin/bash'
   ```
 
+  To require multiple executables before any recipe runs, assign each
+  `require()` result to a variable. Variables are evaluated before recipes, so
+  `just` exits with an error if any dependency is missing:
+
+  ```just
+  bash := require("bash")
+  jq := require("jq")
+
+  check:
+      {{bash}} --version >/dev/null
+      {{jq}} --version >/dev/null
+  ```
+
 - `which(name)`<sup>1.39.0</sup> — Search directories in the `PATH` environment
   variable for the executable `name` and return its full path, or the empty
   list if not found. Requires `set lists`<sup>1.53.0</sup>.
